@@ -2,7 +2,7 @@ import { handle, requestBody, db, rateLimit, captcha, userFor, uuid, digest, Htt
 import { validateBooking, validateEnquiry, validateDriver } from '../server/validation.mjs';
 import { submissionEmails, deliverEmails } from '../server/email.mjs';
 import { calculateChargesForCar, bookingWindow, checkVehicleAvailable, readBusinessSettings } from '../server/booking-payments.mjs';
-import { penceToDisplay } from '../server/pricing.mjs';
+import { penceToDisplay, MAX_ONLINE_PAYMENT_PENCE, PAYMENT_LIMIT_MESSAGE } from '../server/pricing.mjs';
 
 export default handle(async (req, res) => {
   const body = requestBody(req);
@@ -20,6 +20,7 @@ export default handle(async (req, res) => {
     const settings = await readBusinessSettings(client);
     charges = calculateChargesForCar(car, body.duration, settings);
     if (!charges) throw new HttpError(400, 'Custom-duration bookings need a manual quote. Please call +44 7300 331603.');
+    if (charges.hire_price_pence > MAX_ONLINE_PAYMENT_PENCE) throw new HttpError(400, PAYMENT_LIMIT_MESSAGE);
     const window = bookingWindow({ date: body.date, time: body.time, duration: body.duration });
     const available = await checkVehicleAvailable(client, car.id, window.collection_at, window.return_at);
     if (!available) throw new HttpError(409, 'That vehicle is already reserved or unavailable for the selected time. Please choose another vehicle or date.');

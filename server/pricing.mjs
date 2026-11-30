@@ -12,6 +12,9 @@ export const DEFAULT_PAYMENT_SETTINGS = Object.freeze({
   payment_deadline_hours: 24,
 });
 
+export const MAX_ONLINE_PAYMENT_PENCE = 49999;
+export const PAYMENT_LIMIT_MESSAGE = 'Online payments are limited to £499.99. Please choose a shorter hire or call us on +44 7300 331603 to arrange this booking.';
+
 export function poundsToPence(value) {
   const amount = Number(value);
   if (!Number.isFinite(amount) || amount <= 0) return null;
