@@ -1,6 +1,6 @@
 import { handle, requestBody, db, rateLimit, captcha, userFor, text, HttpError } from '../server/core.mjs';
 import { createBookingPaymentIntent, stripeEnvironment } from '../server/stripe.mjs';
-import { paymentCategoryLabel, penceToDisplay, MAX_ONLINE_PAYMENT_PENCE, PAYMENT_LIMIT_MESSAGE } from '../server/pricing.mjs';
+import { paymentCategoryLabel, penceToDisplay } from '../server/pricing.mjs';
 
 const PAYABLE = new Set(['booking_deposit', 'final_balance', 'remaining_balance', 'insurance_charge', 'security_deposit', 'additional_charge']);
 
@@ -57,7 +57,6 @@ export default handle(async (req, res) => {
   if (payment.status === 'paid') throw new HttpError(409, 'This payment has already been received.');
   if (payment.status === 'not_due' && category !== 'final_balance') throw new HttpError(409, 'This payment is not due yet.');
   if (payment.expected_amount_pence <= 0) throw new HttpError(409, 'There is no balance to pay for this item.');
-  if (payment.expected_amount_pence > MAX_ONLINE_PAYMENT_PENCE) throw new HttpError(400, PAYMENT_LIMIT_MESSAGE);
 
   const intent = await createBookingPaymentIntent({
     reference,

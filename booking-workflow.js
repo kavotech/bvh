@@ -185,13 +185,7 @@ export function initBookingWorkflow() {
     setText('reviewVehicle', vehicle.model);
     setText('reviewPickup', `${value('bookDate')} at ${value('bookTime')} (UK time)`);
     setText('reviewCustomer', `${value('custName')} · ${value('custEmail')}`);
-    const priceText = document.getElementById('estimatedPrice').textContent;
-    const pounds = Number(priceText.replace(/[^\d.]/g, ''));
-    if (Number.isFinite(pounds) && pounds > 499.99) {
-      alert(`This booking comes to ${priceText}. Online payments are limited to £499.99. Please choose a shorter hire or call us on +44 7300 331603 to arrange this booking.`);
-      return;
-    }
-    setText('reviewPrice', priceText);
+    setText('reviewPrice', document.getElementById('estimatedPrice').textContent);
     review.showModal();
   });
   document.getElementById('editBooking')?.addEventListener('click', () => review.close());
