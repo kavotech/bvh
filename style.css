@@ -1,6 +1,6 @@
 /* ============================================================
    BREEZYEE VANS — White & Purple Theme
-   Font: Poppins (matches reference image typography)
+   Font: Plus Jakarta Sans
    ============================================================ */
 
 :root {
@@ -22,7 +22,7 @@
   --text-dim:     #9b93b0;
   --radius:       12px;
   --radius-lg:    20px;
-  --font:         'Poppins', system-ui, sans-serif;
+  --font:         'Plus Jakarta Sans', system-ui, sans-serif;
   --shadow-sm:    0 2px 8px rgba(91,34,176,0.08);
   --shadow:       0 8px 32px rgba(91,34,176,0.12);
   --shadow-lg:    0 20px 60px rgba(91,34,176,0.16);
@@ -4696,7 +4696,7 @@ input, select, button, textarea { font-family: var(--font); }
   .faq-item p { padding: 0 18px 18px; }
 }
 /* The desktop nav already has a "Book Now" button; keep the menu link for the mobile menu only. */
-@media (min-width: 881px) { .nav-links li:has(> a[href="/booking"]) { display: none; } }
+@media (min-width: 881px) { nav:has(.btn-nav) .nav-links li:has(> a[href="/booking"]) { display: none; } }
 @media (max-width: 880px) { .hero-trust { justify-content: center; } }
 
 /* ── Services page ── */

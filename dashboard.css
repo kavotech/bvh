@@ -29,7 +29,7 @@ body.dash-app {
   overflow-y: visible;
   background: var(--d-bg);
   color: var(--d-ink);
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 /* ── Shell ── */
@@ -250,7 +250,7 @@ body.dash-app .admin-export-button {
   border: 1px solid transparent;
   background: linear-gradient(135deg, var(--d-brand), var(--d-brand-2));
   color: #fff;
-  font: 600 .86rem/1.2 'Poppins', system-ui, sans-serif;
+  font: 600 .86rem/1.2 'Plus Jakarta Sans', system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(91, 34, 176, .22);
@@ -420,7 +420,7 @@ body.dash-app .admin-email-action {
   border: 1px solid var(--d-line);
   background: var(--d-surface);
   color: var(--d-ink-2);
-  font: 600 .78rem/1 'Poppins', system-ui, sans-serif;
+  font: 600 .78rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
   cursor: pointer;
   transition: background .15s ease;
 }
@@ -466,7 +466,7 @@ body.dash-app .admin-panel textarea {
   border-radius: 10px;
   background: #fff;
   color: var(--d-ink);
-  font: 400 .9rem/1.4 'Poppins', system-ui, sans-serif;
+  font: 400 .9rem/1.4 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 body.dash-app .admin-panel input:focus,
 body.dash-app .admin-panel select:focus,
@@ -510,7 +510,7 @@ body.dash-app .driver-admin-actions button {
   border: 1px solid var(--d-line);
   background: var(--d-surface);
   color: var(--d-ink-2);
-  font: 600 .8rem/1 'Poppins', system-ui, sans-serif;
+  font: 600 .8rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
 }
