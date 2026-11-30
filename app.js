@@ -384,7 +384,15 @@ function calcPrice() {
   const total = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(vanCostPence / 100);
   priceEl.textContent = total;
   if (sumTotal) sumTotal.textContent = total;
+  const limitKey = `${van}:${duration}`;
+  if (vanCostPence > 49999 && lastPaymentLimitAlert !== limitKey) {
+    lastPaymentLimitAlert = limitKey;
+    alert(`This booking comes to ${total}. Online payments are limited to £499.99. Please choose a shorter hire or a smaller van, or call us on +44 7300 331603 to arrange this booking.`);
+  } else if (vanCostPence <= 49999) {
+    lastPaymentLimitAlert = '';
+  }
 }
+let lastPaymentLimitAlert = '';
 
 ['vanSize', 'duration', 'helpers'].forEach(id => {
   document.getElementById(id)?.addEventListener('change', calcPrice);
