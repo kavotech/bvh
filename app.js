@@ -494,13 +494,16 @@ const chatBubble = document.getElementById('chatBubble');
 chatBubble?.addEventListener('click', () => {
   window.location.href = 'tel:+447300331603';
 });
-// Hide the floating call button while the van cards grid is in view, since its
-// fixed bottom-left position would otherwise sit on top of each card's buttons.
-const vanCardsGrid = document.querySelector('.van-cards-grid');
-if (chatBubble && vanCardsGrid && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    chatBubble.classList.toggle('is-hidden', entry.isIntersecting);
-  }, { threshold: 0.15 }).observe(vanCardsGrid);
+// Hide the floating call button while the van cards or footer are in view, since its
+// fixed bottom-left position would otherwise sit on top of their buttons and links.
+const fabOverlaps = [document.querySelector('.van-cards-grid'), document.querySelector('.footer')].filter(Boolean);
+if (chatBubble && fabOverlaps.length && 'IntersectionObserver' in window) {
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+    chatBubble.classList.toggle('is-hidden', visible.size > 0);
+  }, { threshold: 0.05 });
+  fabOverlaps.forEach(target => observer.observe(target));
 }
 
 // ── SMOOTH SCROLL ──
